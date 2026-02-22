@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Cartesian Coordinates</title>
+    <meta name="description"
+        content="Learn to plot, identify, and master Cartesian coordinates with interactive visual tools and step-by-step guidance.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>&#x1F4CD; Mastering Cartesian Coordinates</h1>
+        <div class="subtitle">Navigate the coordinate plane like a space navigator!</div>
+
+        <!-- Intro Section -->
+        <div class="intro">
+            <p><strong>Cartesian coordinates</strong> let you pinpoint any location on a flat surface using just two
+                numbers &mdash; an <strong>x</strong> (horizontal) and a <strong>y</strong> (vertical). It's the
+                language
+                maps, games, and rockets all speak!</p>
+            <p class="tip">&#x1F4A1; <strong>Key Insight:</strong> Every point on the plane is written as <strong>(x,
+                    y)</strong>
+                &mdash; first go left/right, then go up/down!</p>
+        </div>
+
+        <!-- Mode Selection -->
+        <div class="mode-selector">
+            <button class="mode-btn active" id="mode-plot-point" data-mode="plot-point">
+                <span class="mode-icon">&#x1F4CC;</span>
+                <span class="mode-text">Plot the Point</span>
+            </button>
+            <button class="mode-btn" id="mode-identify-point" data-mode="identify-point">
+                <span class="mode-icon">&#x1F50E;</span>
+                <span class="mode-text">Identify the Point</span>
+            </button>
+            <button class="mode-btn" id="mode-find-quadrant" data-mode="find-quadrant">
+                <span class="mode-icon">&#x1F9ED;</span>
+                <span class="mode-text">Find the Quadrant</span>
+            </button>
+            <button class="mode-btn" id="mode-distance" data-mode="distance">
+                <span class="mode-icon">&#x1F4CF;</span>
+                <span class="mode-text">Calculate Distance</span>
+            </button>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-left">
+                <label>Problems:</label>
+                <select id="count">
+                    <option value="1">1</option>
+                    <option value="3" selected>3</option>
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                </select>
+                <label>Difficulty:</label>
+                <select id="difficulty">
+                    <option value="easy">Easy (Quadrant I)</option>
+                    <option value="medium" selected>Medium (All Quadrants)</option>
+                    <option value="hard">Hard (Larger Range)</option>
+                </select>
+            </div>
+            <div class="control-right">
+                <button class="btn btn-new" id="btnNew">&#x1F504; New Problems</button>
+            </div>
+        </div>
+
+        <!-- Quick Reference Cards -->
+        <div class="reference-cards">
+            <div class="ref-card">
+                <div class="ref-title">The X-Axis</div>
+                <div class="ref-formula">Horizontal line &mdash; goes left (&minus;) and right (+)</div>
+                <div class="ref-example">x = 3 means "3 units right of center"</div>
+            </div>
+            <div class="ref-card">
+                <div class="ref-title">The Y-Axis</div>
+                <div class="ref-formula">Vertical line &mdash; goes down (&minus;) and up (+)</div>
+                <div class="ref-example">y = &minus;2 means "2 units below center"</div>
+            </div>
+            <div class="ref-card">
+                <div class="ref-title">The Origin</div>
+                <div class="ref-formula">Where the axes cross: (0, 0)</div>
+                <div class="ref-example">The "home base" of the plane</div>
+            </div>
+            <div class="ref-card">
+                <div class="ref-title">Quadrants</div>
+                <div class="ref-formula">I (+,+) &middot; II (&minus;,+) &middot; III (&minus;,&minus;) &middot; IV
+                    (+,&minus;)</div>
+                <div class="ref-example">Counter-clockwise from top-right</div>
+            </div>
+        </div>
+
+        <!-- Quiz Area -->
+        <div id="quiz"></div>
+
+        <!-- Global Feedback -->
+        <div class="feedback" id="globalFeedback"></div>
+
+        <!-- Tips & Learning Section -->
+        <div class="tips-container">
+            <details>
+                <summary>&#x1F4DA; Cartesian Coordinate Tips &amp; Methods</summary>
+                <div class="tips-content">
+                    <div class="step">
+                        <div><span class="step-number">1</span> <strong>UNDERSTAND</strong> the coordinate plane</div>
+                        <div class="example">
+                            <div class="example-title">The Plane Is Made of Two Number Lines</div>
+                            <p>The <strong>x-axis</strong> runs left&ndash;right. The <strong>y-axis</strong> runs
+                                up&ndash;down.
+                                They cross at the <strong>origin (0, 0)</strong>.</p>
+                            <div class="mini-plane" id="demo-plane"></div>
+                            <p class="grid-caption">The origin is the center dot. Each square = 1 unit.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div><span class="step-number">2</span> <strong>PLOTTING</strong> a point (x, y)</div>
+                        <div class="example">
+                            <div class="example-title">Example: Plot (3, 2)</div>
+                            <div class="conversion-flow">
+                                <div class="flow-step">
+                                    <span class="flow-text">Start at origin</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step">
+                                    <span class="flow-text">Move 3 right</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step">
+                                    <span class="flow-text">Move 2 up</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step highlight">
+                                    <span class="flow-result">Mark it!</span>
+                                </div>
+                            </div>
+                            <p><strong>Memory trick:</strong> Think of a hallway &mdash; you walk <em>across</em> first
+                                (x),
+                                then take the elevator <em>up/down</em> (y).</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div><span class="step-number">3</span> <strong>QUADRANTS</strong> &mdash; the four zones</div>
+                        <div class="example">
+                            <div class="example-title">Signs tell you the Quadrant</div>
+                            <div class="quadrant-diagram">
+                                <div class="quad-cell quad-ii">
+                                    <span class="quad-label">II</span>
+                                    <span class="quad-signs">(&minus;, +)</span>
+                                </div>
+                                <div class="quad-cell quad-i">
+                                    <span class="quad-label">I</span>
+                                    <span class="quad-signs">(+, +)</span>
+                                </div>
+                                <div class="quad-cell quad-iii">
+                                    <span class="quad-label">III</span>
+                                    <span class="quad-signs">(&minus;, &minus;)</span>
+                                </div>
+                                <div class="quad-cell quad-iv">
+                                    <span class="quad-label">IV</span>
+                                    <span class="quad-signs">(+, &minus;)</span>
+                                </div>
+                            </div>
+                            <p><strong>Shortcut:</strong> Look at the signs of x and y &mdash; they instantly reveal the
+                                quadrant!</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div><span class="step-number">4</span> <strong>DISTANCE</strong> between two points</div>
+                        <div class="example">
+                            <div class="example-title">Distance Formula (from the Pythagorean Theorem)</div>
+                            <div class="formula-display">
+                                d = &radic;( (x&#x2082; &minus; x&#x2081;)&sup2; + (y&#x2082; &minus; y&#x2081;)&sup2; )
+                            </div>
+                            <div class="conversion-flow">
+                                <div class="flow-step">
+                                    <span class="flow-text">(1, 2) to (4, 6)</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step">
+                                    <span class="flow-text">&radic;(3&sup2; + 4&sup2;)</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step">
+                                    <span class="flow-text">&radic;(9+16) = &radic;25</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step highlight">
+                                    <span class="flow-result">5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>&#x1F9ED; Quadrant Quick-Reference</summary>
+                <div class="tips-content">
+                    <div class="common-table">
+                        <div class="common-row header">
+                            <span>Quadrant</span>
+                            <span>x sign</span>
+                            <span>y sign</span>
+                            <span>Example</span>
+                        </div>
+                        <div class="common-row">
+                            <span>I</span>
+                            <span>+</span>
+                            <span>+</span>
+                            <span>(3, 5)</span>
+                        </div>
+                        <div class="common-row">
+                            <span>II</span>
+                            <span>&minus;</span>
+                            <span>+</span>
+                            <span>(&minus;4, 2)</span>
+                        </div>
+                        <div class="common-row">
+                            <span>III</span>
+                            <span>&minus;</span>
+                            <span>&minus;</span>
+                            <span>(&minus;1, &minus;3)</span>
+                        </div>
+                        <div class="common-row">
+                            <span>IV</span>
+                            <span>+</span>
+                            <span>&minus;</span>
+                            <span>(6, &minus;2)</span>
+                        </div>
+                    </div>
+                    <p class="memory-tip">&#x1F4A1; <strong>Pro Tip:</strong> Quadrants go counter-clockwise starting
+                        from the
+                        top-right, just like a math book!</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>&#x1F9E0; Real-World Applications</summary>
+                <div class="tips-content">
+                    <div class="real-world-example">
+                        <div class="rw-title">&#x1F3AE; Video Games</div>
+                        <p>Every sprite, bullet, and powerup has an (x, y) position. Game engines ARE coordinate planes!
+                        </p>
+                    </div>
+                    <div class="real-world-example">
+                        <div class="rw-title">&#x1F5FA;&#xFE0F; GPS &amp; Maps</div>
+                        <p>Latitude and longitude are just (x, y) on a curved surface. Your phone uses coordinates to
+                            navigate you every day.</p>
+                    </div>
+                    <div class="real-world-example">
+                        <div class="rw-title">&#x1F680; Space Navigation</div>
+                        <p>Spacecraft use 3D coordinates (x, y, z) to navigate the solar system. Mastering 2D is the
+                            first step to the stars!</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- Floating Check All Button -->
+    <button class="floating-check-btn" id="btnCheck">&#x2713; Check All</button>
+
+    <!-- Fireworks Overlay (lightweight canvas-based) -->
+    <div class="fireworks-overlay" id="fireworksOverlay">
+        <canvas id="fireworksCanvas"></canvas>
+        <div class="fireworks-message" id="fireworksMessage">&#x1F31F; PERFECT SCORE! &#x1F31F;</div>
+        <button class="fireworks-close-btn" id="fireworksClose">&#x2715; Close &amp; Continue</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
